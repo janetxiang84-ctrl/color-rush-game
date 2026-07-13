@@ -1,0 +1,525 @@
+/* ============================================
+   style.css - Game Page Styling
+   ============================================ */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #0a0a1a;
+  cursor: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+#gameCanvas {
+  display: block;
+  width: 100vw;
+  height: 100vh;
+  background: #0a0a1a;
+}
+
+/* Custom cursor is drawn on canvas instead */
+body.playing {
+  cursor: none;
+}
+
+/* Prevent blue highlight on mobile touch */
+canvas {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: none;
+}
+
+/* Smooth font rendering */
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ============================================
+   覆盖层通用
+   ============================================ */
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(5, 5, 15, 0.82);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  cursor: auto;
+  padding: 16px;
+  animation: fadeIn 0.25s ease;
+}
+
+.overlay.hidden {
+  display: none;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* ============================================
+   结算卡片
+   ============================================ */
+.settlement-card {
+  width: 100%;
+  max-width: 380px;
+  background: linear-gradient(160deg, #161630 0%, #0d0d22 100%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 18px;
+  padding: 26px 24px 22px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6), 0 0 40px rgba(90, 200, 250, 0.08);
+  text-align: center;
+  font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+  color: #fff;
+  animation: popIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes popIn {
+  from { opacity: 0; transform: scale(0.85) translateY(12px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.settle-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.grade-badge {
+  width: 78px;
+  height: 78px;
+  border-radius: 50%;
+  border: 3px solid #ffd700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 44px;
+  font-weight: 800;
+  color: #ffd700;
+  background: rgba(255, 215, 0, 0.06);
+  box-shadow: 0 0 24px rgba(255, 215, 0, 0.53), inset 0 0 12px rgba(255, 215, 0, 0.27);
+}
+
+.grade-desc {
+  font-size: 14px;
+  font-weight: 600;
+  color: #ffd700;
+  letter-spacing: 1px;
+}
+
+.new-record {
+  font-size: 16px;
+  font-weight: 800;
+  color: #ff2d55;
+  margin: 4px 0 6px;
+  text-shadow: 0 0 12px rgba(255, 45, 85, 0.7);
+  animation: blink 1s ease-in-out infinite alternate;
+}
+
+.new-record.hidden {
+  display: none;
+}
+
+@keyframes blink {
+  from { opacity: 0.6; }
+  to { opacity: 1; }
+}
+
+.settle-score-label {
+  font-size: 12px;
+  color: #888;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.settle-score {
+  font-size: 52px;
+  font-weight: 800;
+  color: #fff;
+  text-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+  line-height: 1.1;
+  margin-bottom: 16px;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.stat {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 10px;
+  padding: 9px 6px;
+}
+
+.stat-label {
+  font-size: 11px;
+  color: #888;
+  margin-bottom: 3px;
+}
+
+.stat-val {
+  font-size: 17px;
+  font-weight: 700;
+  color: #fff;
+}
+
+.name-row {
+  margin-bottom: 16px;
+}
+
+.name-input {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 10px;
+  padding: 12px 14px;
+  color: #fff;
+  font-size: 15px;
+  text-align: center;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  font-family: inherit;
+}
+
+.name-input:focus {
+  border-color: #5ac8fa;
+  box-shadow: 0 0 0 3px rgba(90, 200, 250, 0.18);
+}
+
+.name-input::placeholder {
+  color: #555;
+}
+
+/* ============================================
+   按钮
+   ============================================ */
+.settle-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.btn-row {
+  display: flex;
+  gap: 9px;
+}
+
+.btn-row .btn {
+  flex: 1;
+}
+
+.btn {
+  width: 100%;
+  border: none;
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-size: 14px;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  transition: transform 0.12s, box-shadow 0.2s, opacity 0.2s;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #5ac8fa, #4cd964);
+  color: #06223a;
+  box-shadow: 0 4px 16px rgba(90, 200, 250, 0.35);
+}
+
+.btn-primary:hover {
+  box-shadow: 0 6px 22px rgba(90, 200, 250, 0.5);
+}
+
+.btn-danger {
+  background: linear-gradient(135deg, #ff2d55, #ff6600);
+  box-shadow: 0 4px 16px rgba(255, 45, 85, 0.35);
+}
+
+.btn-danger:hover {
+  box-shadow: 0 6px 22px rgba(255, 45, 85, 0.5);
+}
+
+.btn-done {
+  background: linear-gradient(135deg, #4cd964, #2ecc71);
+  color: #06231a;
+}
+
+.btn-icon {
+  background: none;
+  border: none;
+  color: #888;
+  font-size: 20px;
+  cursor: pointer;
+  padding: 2px 8px;
+  line-height: 1;
+}
+
+.btn-icon:hover {
+  color: #fff;
+}
+
+/* ============================================
+   排行榜
+   ============================================ */
+.lb-card {
+  width: 100%;
+  max-width: 460px;
+  max-height: 86vh;
+  background: linear-gradient(160deg, #161630 0%, #0d0d22 100%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 18px;
+  padding: 20px 18px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+  display: flex;
+  flex-direction: column;
+  font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+  color: #fff;
+  animation: popIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.lb-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.lb-title {
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.lb-col-labels {
+  display: grid;
+  grid-template-columns: 52px 1fr 70px;
+  gap: 8px;
+  padding: 0 8px 6px;
+  font-size: 11px;
+  color: #666;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.lb-list {
+  flex: 1;
+  overflow-y: auto;
+  margin: 6px 0 14px;
+  padding-right: 4px;
+}
+
+.lb-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.lb-list::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 3px;
+}
+
+.lb-row {
+  display: grid;
+  grid-template-columns: 52px 1fr 70px;
+  gap: 8px;
+  align-items: center;
+  padding: 9px 8px;
+  border-radius: 10px;
+  margin-bottom: 4px;
+  background: rgba(255, 255, 255, 0.02);
+  transition: background 0.15s;
+}
+
+.lb-row:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.lb-row-me {
+  background: rgba(90, 200, 250, 0.12);
+  border: 1px solid rgba(90, 200, 250, 0.35);
+}
+
+/* 自己未进入前十时的提示行 */
+.lb-row-self {
+  margin-top: 8px;
+  border-top: 1px dashed rgba(255, 255, 255, 0.15);
+  padding-top: 13px;
+  opacity: 0.85;
+}
+.lb-row-self .lb-rank {
+  color: #888;
+}
+.lb-row-self .lb-score {
+  color: #aaa;
+}
+
+.lb-rank {
+  font-size: 17px;
+  font-weight: 800;
+  text-align: center;
+  color: #ccc;
+}
+
+.lb-name {
+  font-size: 14px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.lb-me-tag {
+  font-size: 10px;
+  font-weight: 700;
+  color: #06223a;
+  background: #5ac8fa;
+  padding: 1px 5px;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
+.lb-score {
+  font-size: 16px;
+  font-weight: 800;
+  text-align: right;
+  color: #ffd700;
+}
+
+.lb-meta {
+  grid-column: 2 / 4;
+  display: flex;
+  gap: 10px;
+  font-size: 11px;
+  color: #666;
+  margin-top: 2px;
+}
+
+.lb-empty {
+  text-align: center;
+  color: #666;
+  padding: 40px 10px;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* ============================================
+   Toast
+   ============================================ */
+.toast {
+  position: fixed;
+  bottom: 32px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: rgba(20, 20, 40, 0.95);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #fff;
+  padding: 12px 22px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-family: 'Segoe UI', -apple-system, Arial, sans-serif;
+  z-index: 200;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s, transform 0.3s;
+  max-width: 90vw;
+  text-align: center;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+}
+
+.toast.hidden {
+  display: none;
+}
+
+.toast-show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ============================================
+   挑战横幅
+   ============================================ */
+.challenge {
+  position: fixed;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(135deg, rgba(255, 45, 85, 0.92), rgba(255, 102, 0, 0.92));
+  color: #fff;
+  padding: 11px 20px;
+  border-radius: 30px;
+  font-size: 14px;
+  font-family: 'Segoe UI', -apple-system, Arial, sans-serif;
+  z-index: 150;
+  box-shadow: 0 6px 24px rgba(255, 45, 85, 0.4);
+  animation: slideDown 0.4s ease;
+  max-width: 90vw;
+  text-align: center;
+}
+
+.challenge.hidden {
+  display: none;
+}
+
+.challenge b {
+  font-weight: 800;
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateX(-50%) translateY(-20px); }
+  to { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
+
+/* ============================================
+   移动端适配
+   ============================================ */
+@media (max-width: 420px) {
+  .settlement-card {
+    padding: 22px 18px 18px;
+  }
+  .settle-score {
+    font-size: 44px;
+  }
+  .grade-badge {
+    width: 66px;
+    height: 66px;
+    font-size: 38px;
+  }
+  .lb-card {
+    padding: 16px 12px;
+  }
+}
