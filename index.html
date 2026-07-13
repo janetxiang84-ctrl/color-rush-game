@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Color Rush</title>
+  <link rel="stylesheet" href="style.css">
+<script src="https://beacon.cdn.qq.com/sdk/4.5.9/beacon_web.min.js"></script>
+<script>
+(function(){
+  try{
+    var beacon=new BeaconAction({
+      appkey:'0WEB06U85YBSLJNL',
+      versionCode:'1.0.0',
+      channelID:'share',
+      delay:1000,
+      sessionDuration:30*60*1000,
+      isOversea:false,
+      needReportRqdEvent:false
+    });
+    beacon.onDirectUserAction('preview_page_view',{
+      'url':location.href,
+      'referrer':document.referrer,
+      'title':document.title,
+      'sandbox_id':'9a35d64b47da409195b0f0e4e8fbc55e'
+    });
+  }catch(e){}
+})();
+</script></head>
+<body>
+  <canvas id="gameCanvas"></canvas>
+
+  <!-- ==================== 结算画面 ==================== -->
+  <div id="settlementOverlay" class="overlay hidden">
+    <div class="settlement-card">
+      <div class="settle-head">
+        <div class="grade-badge" id="gradeBadge">S</div>
+        <div class="grade-desc" id="gradeDesc">神乎其技</div>
+      </div>
+
+      <div class="new-record hidden" id="newRecord">★ 新纪录 ★</div>
+
+      <div class="settle-score-label">本局得分</div>
+      <div class="settle-score" id="settleScore">0</div>
+
+      <div class="stats-grid">
+        <div class="stat">
+          <div class="stat-label">用时</div>
+          <div class="stat-val" id="settleTime">0:00</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">最佳连击</div>
+          <div class="stat-val" id="settleCombo">0</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">历史最高</div>
+          <div class="stat-val" id="settleBest">0</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">总场次</div>
+          <div class="stat-val" id="settleGames">0</div>
+        </div>
+      </div>
+
+      <div class="name-row">
+        <input id="playerNameInput" class="name-input" type="text" maxlength="12"
+               placeholder="输入你的名字" autocomplete="off" spellcheck="false">
+      </div>
+
+      <div class="settle-actions">
+        <button id="submitBtn" class="btn btn-primary">提交到排行榜</button>
+        <div class="btn-row">
+          <button id="shareBtn" class="btn">分享给好友</button>
+          <button id="viewRankBtn" class="btn">查看排行榜</button>
+        </div>
+        <button id="restartBtn" class="btn btn-danger">再来一局</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 排行榜 ==================== -->
+  <div id="leaderboardOverlay" class="overlay hidden">
+    <div class="lb-card">
+      <div class="lb-header">
+        <span class="lb-title">🏆 好友排行榜 · 前十名</span>
+        <button id="lbCloseBtn" class="btn-icon" aria-label="关闭">✕</button>
+      </div>
+      <div class="lb-col-labels">
+        <span>排名</span><span>玩家</span><span>分数</span>
+      </div>
+      <div class="lb-list" id="lbList"></div>
+      <button id="lbBackBtn" class="btn">返回</button>
+    </div>
+  </div>
+
+  <!-- ==================== Toast 提示 ==================== -->
+  <div id="toast" class="toast hidden"></div>
+
+  <!-- ==================== 挑战横幅 ==================== -->
+  <div id="challengeBanner" class="challenge hidden"></div>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>
